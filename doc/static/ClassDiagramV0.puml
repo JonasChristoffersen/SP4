@@ -2,22 +2,46 @@
 
 class Main {
     {static} void main()
+    - AnimalShelter animalShelter
+    - GUI gui
 }
 
-class animalShelter {
+Main *-- AnimalShelter
+Main *-- GUI
+
+class AnimalShelter {
+    - List employees
+    - List animals
+    - List cages
+    - Employee currentEmployee
+    - DBConnector dbConnector
+    - DataParser dataParser
 }
+
+AnimalShelter *-- Employee
+AnimalShelter *-- Animal
+AnimalShelter *-- Cage
+AnimalShelter *-- DBConnector
+AnimalShelter *-- DataParser
 
 class Animal {
-    - Species species
+    - String species
     - String name
     - String race
-
+    - Journal journal
 }
 
-Animal *-- Species
+Animal *-- Journal
 
-enum Species {
+class Journal {
 }
+
+class Cage {
+    - Animal animal
+    - Boolean isOccupied
+}
+
+Cage *-- Animal
 
 class Employee {
     - String username
@@ -27,6 +51,16 @@ class Employee {
     - String birthday
     - String address
     - int employeeID
+}
+
+class DBConnector {
+    - Connection conn
+}
+
+class DataParser {
+}
+
+class GUI {
 }
 
 
