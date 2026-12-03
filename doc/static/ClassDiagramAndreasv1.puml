@@ -1,0 +1,72 @@
+@startuml
+Class AnimalShelter {
+    -ArrayList<Animal> animals
+    -ArrayList<Cage> cages
+    -Employee employeeLoggedIn
+
+
+
+}
+
+Class JDBC {
+    -Connection connection
+    -Statement statement
+    -String ConnectionKey
+
+    -makeConnection()
+    -makeStatement()
+    +void registerNewAnimal(Animal)
+    +void registerNewEmployee(Employee)
+    +String loadAllAnimals()
+}
+
+Class Animal {
+    -int ID
+    -String name
+    -String race
+    -Boolean isVaccinated
+    -Boolean isAtShelter
+    -LocalTime dayOfBirth
+    -LocalTime checkedIn
+
+    +Animal ()
+    +void feedAnimal()
+    +void checkOutAnimal()
+
+
+}
+
+Class Employee{
+    -int ID
+    -String name
+    -String address
+    -LocalTime dayOfBirth
+    -String title
+
+    -void logOut
+
+
+
+}
+
+
+Class Cage{
+    -int ID
+    -Animal animal
+    -int size
+    -LocalTime lastCheckIn
+
+    +void setAnimal()
+}
+
+AnimalShelter *-- Animal
+AnimalShelter *-- Employee
+AnimalShelter *-- Cage
+Animal --* Cage
+AnimalShelter *-- JDBC
+
+
+
+
+
+@enduml
