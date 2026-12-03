@@ -1,0 +1,37 @@
+@startuml
+
+class Main {
+    {static} void main()
+}
+
+class animalShelter {
+}
+
+class Animal {
+    - Species species
+    - String name
+    - String race
+
+}
+
+Animal *-- Species
+
+enum Species {
+}
+
+class Employee {
+    - String username
+    - String password
+    - String name
+    - String title
+    - String birthday
+    - String address
+    - int employeeID
+}
+
+
+
+
+
+
+@enduml
