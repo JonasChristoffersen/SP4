@@ -1,0 +1,70 @@
+@startuml
+!pragma layout smetana
+class Main {
+    + {static} void main(String[] args)
+}
+
+Main *-- "1" AnimalShelter : has-a
+
+class AnimalShelter {
+}
+
+AnimalShelter *-- "*" Animal : has-a
+AnimalShelter *-- "1..*" Employee : has-a
+AnimalShelter *-- "*" Cage : has-a
+AnimalShelter *-- "*" FosterFamily : has-a
+
+abstract class Animal {
+    - String name
+    - String species
+    - String race
+    - int ID
+    + Animal(String name, String species, String race)
+}
+
+class dog {
+}
+
+Animal <|-- Dog : is-a
+
+Animal *-- "1" DatabaseHandler : has-a
+
+class Cage {
+    - int CageNumber
+    - boolean isAvailable
+}
+
+Cage *- "0..1" Animal : has-a
+
+class Employee {
+    - String username
+    - String password
+    - String name
+    - String title
+    - String birthday
+    - String address
+    - int employeeID
+    + void LogOut()
+}
+
+Employee *-- "1" DatabaseHandler : has-a
+
+class FosterFamily {
+    - String name
+    - String address
+    - String preferredAnimalType
+    + void EditDetails()
+}
+
+
+class DatabaseHandler {
+}
+
+class frontEndView {
+}
+frontEndView *-- Animal
+frontEndView *-- FosterFamily
+frontEndView *-- Employee
+frontEndView *-- Cage
+
+@enduml
