@@ -4,19 +4,57 @@ class Main {
     {static} void main()
 }
 
-class animalShelter {
+class AnimalShelter {
+
+    + void showMenuList()
 }
 
-class Animal {
-    - Species species
+abstract class Animal {
     - String name
-    - String race
+    - int age
+    - double weight
+    - LocalDate submissionDate
+    - boolean isChildFriendly
+    - Journal journal
+    (Image image)?
+}
+
+class Dog {
+    - String sizeCategory
+    - String activity
+
+    + Dog (String name, int age, double weight, LocalDate submissionDate, boolean isChildFriendly,
+               String sizeCategory, String activity)
+}
+
+class Cat {
+    - String inOrOut
+
+    + Constructor ...
+}
+
+class Cage {
+    - int number
+    - boolean isAvailable
+
+    + Cage (int number, boolean isAvailable)
+    + availableChange()
+}
+
+class Journal {
+    - List<JournalEntry> entries
+
+    + void addEntry(JournalEntry entry)
+    + List<JournalEntry> getEntriesFromDate(LocalDate date)
 
 }
 
-Animal *-- Species
+class JournalEntry {
+    - LocalDate notationDate
+    - String text
+    - Employee name
 
-enum Species {
+    + JournalEntry (LocalDate notationDate, String text, Employee name)
 }
 
 class Employee {
@@ -27,11 +65,28 @@ class Employee {
     - String birthday
     - String address
     - int employeeID
+
+    + viewEmployeeProfile()
 }
 
+class DogAPIClient {
+    - HttpClient http
+    - String token
 
+    + DogAPIClient()
+    + String fetchToken()
 
+}
 
+AnimalShelter *-- "*" Animal
+AnimalShelter *-- "1..*" Employee
+AnimalShelter *-- "1..*" Cage
+Cage *-- "1" Animal
+Animal <|-- Dog
+Animal <|-- Cat
+Animal *-- "1" Journal
+Journal *-- "0..*" JournalEntry
+Dog *-- DogAPIClient
 
 
 @enduml
