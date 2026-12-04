@@ -1,15 +1,34 @@
 @startuml
-
+!pragma layout smetana
 class Main {
     {static} void main()
 }
+
+class Controller{
+}
+
+class GUI {
+}
+
 
 class AnimalShelter {
 
     + void showMenuList()
 }
 
+package Util {
+
+    class API {
+    }
+
+    class DataParser{
+    }
+
+    class JDBC{
+    }
+}
 abstract class Animal {
+    - int animalID
     - String name
     - int age
     - double weight
@@ -27,11 +46,6 @@ class Dog {
                String sizeCategory, String activity)
 }
 
-class Cat {
-    - String inOrOut
-
-    + Constructor ...
-}
 
 class Cage {
     - int number
@@ -52,7 +66,8 @@ class Journal {
 class JournalEntry {
     - LocalDate notationDate
     - String text
-    - Employee name
+    - Employee employeeID
+    - Animal animalID
 
     + JournalEntry (LocalDate notationDate, String text, Employee name)
 }
@@ -69,24 +84,20 @@ class Employee {
     + viewEmployeeProfile()
 }
 
-class DogAPIClient {
-    - HttpClient http
-    - String token
-
-    + DogAPIClient()
-    + String fetchToken()
-
-}
 
 AnimalShelter *-- "*" Animal
 AnimalShelter *-- "1..*" Employee
 AnimalShelter *-- "1..*" Cage
+AnimalShelter *-- API
+AnimalShelter *-- JDBC
+AnimalShelter *-- DataParser
 Cage *-- "1" Animal
 Animal <|-- Dog
-Animal <|-- Cat
 Animal *-- "1" Journal
 Journal *-- "0..*" JournalEntry
-Dog *-- DogAPIClient
+Controller *-- AnimalShelter
+Controller *-- GUI
+Main *-- Controller
 
 
 @enduml
